@@ -8,14 +8,8 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.12,<4.0"
 dependencies = [
-    "flask (>=3.1.1,<4.0.0)",
-    "sqlalchemy (>=2.0.41,<3.0.0)",
-    "flask-sqlalchemy (>=3.1.1,<4.0.0)",
     "python-dotenv (>=1.1.1,<2.0.0)",
-    "flask-wtf (>=1.2.2,<2.0.0)",
-    "wtforms-sqlalchemy (>=0.4.2,<0.5.0)",
-    "gunicorn (>=23.0.0,<24.0.0)",
-    "flask-alembic (>=3.1.1,<4.0.0)"
+    "django (>=6.0.3,<7.0.0)",
 ]
 
 [tool.poetry.group.dev.dependencies]
@@ -32,15 +26,13 @@ pytest = "^8.4.1"
 pytest-cov = "^6.2.1"
 bandit = "^1.8.5"
 mypy = "^1.16.1"
-types-wtforms = "^3.2.1.20250602"
-types-flask = "^1.1.6"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.taskipy.tasks]
-start = "flask --app libdb run --debug"
+start = "python manage.py runserver"
 pytest = "pytest --cov=libdb tests/ --cov-report term:skip-covered"
 flake8 = "flake8 libdb"
 bandit = "bandit -c pyproject.toml -r libdb"
@@ -71,14 +63,3 @@ exclude = '''
   | profiling
 )/
 '''
-
-[tool.typos]
-default.extend-words = { }
-
-[[tool.mypy.overrides]]
-module = ["flask_wtf.*"]
-ignore_missing_imports = true
-
-[[tool.mypy.overrides]]
-module = ["wtforms_sqlalchemy.*"]
-ignore_missing_imports = true
