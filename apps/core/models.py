@@ -39,6 +39,9 @@ class Genre(models.Model):
 class Series(models.Model):
     """The series a book might be attached to."""
 
+    class Meta:
+        verbose_name_plural = "series"
+
     name = models.CharField(unique=True)
     creation_date = models.DateTimeField(auto_now_add=True)
 
@@ -48,6 +51,9 @@ class Series(models.Model):
 
 class Person(models.Model):
     """People I have loaned books too."""
+
+    class Meta:
+        verbose_name_plural = "people"
 
     name = models.CharField(unique=True)
     creation_date = models.DateTimeField(auto_now_add=True)
@@ -69,6 +75,9 @@ class Loan(models.Model):
 
 class Shelf(models.Model):
     """The shelf the book is on."""
+
+    class Meta:
+        verbose_name_plural = "shelves"
 
     name = models.CharField(unique=True)
     creation_date = models.DateTimeField(auto_now_add=True)
@@ -118,6 +127,7 @@ class Book(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
+        related_name="books",
     )
 
     read_status = models.CharField(
@@ -140,9 +150,17 @@ class Book(models.Model):
     read_date = models.DateTimeField(null=True, blank=True)
     dropped_date = models.DateTimeField(null=True, blank=True)
 
-    def __str__(self):
+    @property
+    def author_list(self) -> str:
+        return "; ".join([author.display_name for author in self.authors.all()])
+
+    @property
+    def display_name(self) -> str:
         string = self.title
         string = f"{string}: {self.subtitle}" if self.subtitle else string
         string = f"{string}, by {self.authors.first()}"
 
         return string
+
+    def __str__(self):
+        return self.display_name

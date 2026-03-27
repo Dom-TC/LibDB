@@ -1,0 +1,74 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+  <h2>Books</h2>
+  <a class="btn btn-primary" href="">Add Book</a>
+</div>
+
+{% for shelf in shelves %}
+<div class="shelf-card">
+  <div class="shelf-title">
+    {{ shelf.name }}
+  </div>
+  <div class="book-table">
+    <div class="book-row book-header">
+      <div>Title</div>
+      <div>Author(s)</div>
+    </div>
+
+    {% for book in shelf.books.all %}
+    <div class="book-row">
+      <div>{{ book.title }}</div>
+      <div>{{ book.author_list }}</div>
+
+      <div class="actions">
+        <a class="btn btn-secondary" href="{% url "core:loan" book.id %}">
+          Loan
+        </a>
+
+        <a class="btn btn-outline" href="{% url "core:book_detail" book.id %}">
+          Edit
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+
+{% if unshelved_books %}
+<div class="shelf-card">
+
+  <div class="shelf-title">
+    Unshelved
+  </div>
+
+  <div class="book-table">
+    <div class="book-row book-header">
+      <div>Title</div>
+      <div>Author(s)</div>
+    </div>
+
+    {% for book in unshelved_books %}
+    <div class="book-row">
+      <div>{{ book.title }}</div>
+      <div>{{ book.author_list }}</div>
+
+      <div class="actions">
+        <a class="btn btn-secondary" href="{% url "core:loan" book.id %}">
+          Loan
+        </a>
+
+        <a class="btn btn-outline" href="{% url "core:book_detail" book.id %}">
+          Edit
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+{% endif %}
+{% endblock %}
