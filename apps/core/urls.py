@@ -15,4 +15,5 @@ urlpatterns = [
     path("shelves/", views.shelves, name="shelves"),
     path("shelf/<int:shelf>/", views.shelf_detail, name="shelf_detail"),
     path("loan/<int:book_id>", views.loan, name="loan"),
+    path("book/add/", views.add_book, name="add_book"),
 ]

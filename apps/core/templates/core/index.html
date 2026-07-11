@@ -4,7 +4,7 @@
 
 <div class="page-header">
   <h2>Books</h2>
-  <a class="btn btn-primary" href="">Add Book</a>
+  <a class="btn btn-primary" href="{% url "core:add_book" %}">Add Book</a>
 </div>
 
 {% for shelf in shelves %}

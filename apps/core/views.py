@@ -45,3 +45,10 @@ def shelf_detail(request, shelf_id):
 
 def loan(request, book_id):
     return HttpResponse(f"<body>Loan out book {book_id} </body>")
+
+
+def add_book(request):
+    return render(
+        request,
+        "core/add_book.html",
+    )
